@@ -35,6 +35,10 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
 
+  # Flame — 2D game engine (game loop, components, input, collisions).
+  # See docs.flame-engine.org and the Knowledge layer's references.md.
+  flame: ^1.37.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

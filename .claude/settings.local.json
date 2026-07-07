@@ -1,7 +1,33 @@
 {
   "permissions": {
     "allow": [
-      "WebSearch"
+      "WebSearch",
+      "Bash(grep -n \"work\" ../.gitignore)",
+      "Bash(find docs *)",
+      "Bash(ls Obsolete/CONTRATO.md)",
+      "WebFetch(domain:pub.dev)",
+      "Bash(flutter pub *)",
+      "Skill(run)",
+      "Bash(flutter --version)",
+      "Bash(flutter devices *)",
+      "Bash(flutter run *)",
+      "Bash(tee __TRACKED_VAR__/flutter_run.log)",
+      "Bash(tee __TRACKED_VAR__/flutter_web.log)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}\\\\n\" http://localhost:8899/)",
+      "Bash(curl -s http://localhost:8899/)",
+      "Bash(mkdir -p .claude/work)",
+      "Bash(rm -f .claude/work/plan.md .claude/work/changes.md .claude/work/verification-report.md .claude/work/observations.md)",
+      "Bash(dart format *)",
+      "Bash(flutter analyze *)",
+      "Bash(flutter test *)",
+      "Bash(echo \"EXIT=$?\")",
+      "Bash(echo \"APPTHEME_DIFF_EXIT=$?\")",
+      "Bash(flutter build *)",
+      "Bash(tee \"C:/Users/rober/AppData/Local/Temp/claude/C--Users-rober-Documents-Personal-proy-Juego-traductor/b18d26a2-3654-4f33-a7e8-e36c98b39d71/scratchpad/run_windows.log\")",
+      "Bash(break)",
+      "Bash(tee \"C:/Users/rober/AppData/Local/Temp/claude/C--Users-rober-Documents-Personal-proy-Juego-traductor/b18d26a2-3654-4f33-a7e8-e36c98b39d71/scratchpad/run_chrome.log\")",
+      "Bash(tee \"C:/Users/rober/AppData/Local/Temp/claude/C--Users-rober-Documents-Personal-proy-Juego-traductor/b18d26a2-3654-4f33-a7e8-e36c98b39d71/scratchpad/run_chrome2.log\")",
+      "Bash(taskkill //F //IM dart.exe)"
     ]
   }
 }
