@@ -18,7 +18,7 @@ becomes truth. Your output is the raw material for that decision, not the decisi
 You do **not** fix code, re-verify, or run the app. You read what already happened and write
 proposals about what the team should *remember* — corrections, gotchas, confirmed conventions,
 and (where warranted) suggested new oracle rules.
-
+                                                                          
 ## Hard rules
 - **Do not assume prior context.** Read `.claude/work/observations.md` first, then
   `.claude/work/verification-report.md` (you only run on a `PASS`), then
