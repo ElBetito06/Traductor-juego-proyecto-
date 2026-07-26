@@ -1,6 +1,7 @@
 // Static, placeholder pixel-art-style background for the home screen, per
-// `contrato.home-background.md`. It composes seven named layers (sky,
-// celestial body, clouds, mountains, hills, trees, grass) back-to-front.
+// `contrato.home-background.md` v0.3. It composes seven named layers (sky,
+// celestial body, fog, ruins skyline, wasteland, dead trees, graveyard
+// ground) back-to-front to render a zombie-apocalypse dusk scene.
 //
 // No Flame, no business logic, no title/buttons/HUD here — those belong to
 // other contracts. This widget only renders visuals and passes through an
@@ -24,18 +25,18 @@ class HomeBackground extends StatelessWidget {
       children: [
         const SkyLayer(),
         const Positioned(top: 32, left: 24, child: CelestialBody()),
-        const CloudsLayer(),
-        const MountainsLayer(),
-        const HillsLayer(),
-        const TreesLayer(),
-        const GrassLayer(),
+        const FogLayer(),
+        const RuinsSkylineLayer(),
+        const WastelandLayer(),
+        const DeadTreesLayer(),
+        const GraveyardGroundLayer(),
         ?child,
       ],
     );
   }
 }
 
-/// Base sky color/gradient, the backmost layer.
+/// Base toxic dusk sky color/gradient, the backmost layer.
 // Placeholder: flat gradient stand-in for a future pixel-art sky asset.
 class SkyLayer extends StatelessWidget {
   const SkyLayer({super.key});
@@ -47,15 +48,16 @@ class SkyLayer extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFF6EC6FF), Color(0xFFBBE4FA)],
+          colors: [Color(0xFF3E4536), Color(0xFF6E7A46), Color(0xFFB98A52)],
+          stops: [0.0, 0.55, 1.0],
         ),
       ),
     );
   }
 }
 
-/// Sun or moon, fixed near the upper-left corner.
-// Placeholder: flat-color circle stand-in for a future pixel-art sun/moon.
+/// Pale, blood-tinted moon, fixed near the upper-left corner.
+// Placeholder: flat-color circle stand-in for a future pixel-art moon.
 class CelestialBody extends StatelessWidget {
   const CelestialBody({super.key});
 
@@ -66,30 +68,32 @@ class CelestialBody extends StatelessWidget {
       height: 56,
       decoration: const BoxDecoration(
         shape: BoxShape.circle,
-        color: Color(0xFFFFE066),
+        gradient: RadialGradient(
+          colors: [Color(0xFFEFDAD5), Color(0xFFA85C56)],
+        ),
       ),
     );
   }
 }
 
-/// Pixelated clouds over the sky.
-// Placeholder: blocky flat-color clusters stand in for a future pixel-art
-// cloud asset.
-class CloudsLayer extends StatelessWidget {
-  const CloudsLayer({super.key});
+/// Low smog/toxic haze drifting over the sky.
+// Placeholder: flat-color haze bands stand in for a future pixel-art fog
+// asset.
+class FogLayer extends StatelessWidget {
+  const FogLayer({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return CustomPaint(size: Size.infinite, painter: _CloudsPainter());
+    return CustomPaint(size: Size.infinite, painter: _FogPainter());
   }
 }
 
-class _CloudsPainter extends CustomPainter {
+class _FogPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
       ..isAntiAlias = false
-      ..color = Colors.white.withValues(alpha: 0.9);
+      ..color = const Color(0xFF9AA36B).withValues(alpha: 0.35);
 
     const clusterXFractions = [0.15, 0.55, 0.8];
     const clusterYFractions = [0.08, 0.14, 0.22];
@@ -112,104 +116,96 @@ class _CloudsPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _CloudsPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _FogPainter oldDelegate) => false;
 }
 
-/// Snow-capped purple mountains, far background.
-// Placeholder: flat-color triangular silhouettes stand in for a future
-// pixel-art mountain asset.
-class MountainsLayer extends StatelessWidget {
-  const MountainsLayer({super.key});
+/// Ruined city skyline, far background.
+// Placeholder: flat-color building silhouettes stand in for a future
+// pixel-art ruined-city-skyline asset.
+class RuinsSkylineLayer extends StatelessWidget {
+  const RuinsSkylineLayer({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return CustomPaint(size: Size.infinite, painter: _MountainsPainter());
+    return CustomPaint(size: Size.infinite, painter: _RuinsSkylinePainter());
   }
 }
 
-class _MountainsPainter extends CustomPainter {
+class _RuinsSkylinePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final farPaint = Paint()..color = const Color(0xFF7E6AA8);
-    final midPaint = Paint()..color = const Color(0xFF6B5591);
-    final snowPaint = Paint()..color = Colors.white;
+    final farPaint = Paint()..color = const Color(0xFF2E3324);
+    final nearPaint = Paint()..color = const Color(0xFF3F4630);
+    final windowPaint = Paint()..color = const Color(0xFFD9A544);
 
-    final top = size.height * 0.25;
     final bottom = size.height * 0.55;
 
-    _drawPeak(
-      canvas,
-      apex: Offset(size.width * 0.2, top),
-      baseLeft: Offset(size.width * -0.05, bottom),
-      baseRight: Offset(size.width * 0.45, bottom),
-      paint: farPaint,
-      snowPaint: snowPaint,
-    );
-    _drawPeak(
-      canvas,
-      apex: Offset(size.width * 0.55, top + size.height * 0.03),
-      baseLeft: Offset(size.width * 0.3, bottom),
-      baseRight: Offset(size.width * 0.85, bottom),
-      paint: midPaint,
-      snowPaint: snowPaint,
-    );
-    _drawPeak(
-      canvas,
-      apex: Offset(size.width * 0.85, top + size.height * 0.05),
-      baseLeft: Offset(size.width * 0.65, bottom),
-      baseRight: Offset(size.width * 1.05, bottom),
-      paint: farPaint,
-      snowPaint: snowPaint,
-    );
-  }
+    const xFractions = [0.05, 0.24, 0.42, 0.62, 0.82];
+    const widthFractions = [0.16, 0.14, 0.2, 0.15, 0.18];
+    const topFractions = [0.34, 0.25, 0.42, 0.3, 0.48];
+    const hasNotch = [false, true, false, true, false];
+    const hasWindows = [true, false, true, true, false];
 
-  void _drawPeak(
-    Canvas canvas, {
-    required Offset apex,
-    required Offset baseLeft,
-    required Offset baseRight,
-    required Paint paint,
-    required Paint snowPaint,
-  }) {
-    final path = Path()
-      ..moveTo(apex.dx, apex.dy)
-      ..lineTo(baseRight.dx, baseRight.dy)
-      ..lineTo(baseLeft.dx, baseLeft.dy)
-      ..close();
-    canvas.drawPath(path, paint);
+    for (var i = 0; i < xFractions.length; i++) {
+      final paint = i.isEven ? farPaint : nearPaint;
+      final left = size.width * xFractions[i];
+      final width = size.width * widthFractions[i];
+      final top = size.height * topFractions[i];
 
-    final capHeight = (baseLeft.dy - apex.dy) * 0.15;
-    final t = capHeight / (baseLeft.dy - apex.dy);
-    final capLeft = Offset.lerp(apex, baseLeft, t)!;
-    final capRight = Offset.lerp(apex, baseRight, t)!;
-    final capPath = Path()
-      ..moveTo(apex.dx, apex.dy)
-      ..lineTo(capRight.dx, capRight.dy)
-      ..lineTo(capLeft.dx, capLeft.dy)
-      ..close();
-    canvas.drawPath(capPath, snowPaint);
+      canvas.drawRect(Rect.fromLTRB(left, top, left + width, bottom), paint);
+
+      if (hasNotch[i]) {
+        final notchWidth = width * 0.35;
+        final notchHeight = (bottom - top) * 0.08;
+        canvas.drawRect(
+          Rect.fromLTWH(
+            left + width - notchWidth,
+            top,
+            notchWidth,
+            notchHeight,
+          ),
+          Paint()..color = const Color(0xFF3E4536),
+        );
+      }
+
+      if (hasWindows[i]) {
+        final windowSize = size.width * 0.006;
+        const windowXFractions = [0.25, 0.6];
+        const windowYFractions = [0.3, 0.6];
+        for (var wx = 0; wx < windowXFractions.length; wx++) {
+          for (var wy = 0; wy < windowYFractions.length; wy++) {
+            final wLeft = left + width * windowXFractions[wx];
+            final wTop = top + (bottom - top) * windowYFractions[wy];
+            canvas.drawRect(
+              Rect.fromLTWH(wLeft, wTop, windowSize, windowSize),
+              windowPaint,
+            );
+          }
+        }
+      }
+    }
   }
 
   @override
-  bool shouldRepaint(covariant _MountainsPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _RuinsSkylinePainter oldDelegate) => false;
 }
 
-/// Green hills, foreground ground shape.
+/// Barren wasteland ground shape, foreground silhouette.
 // Placeholder: flat-color rolling silhouette stands in for a future
-// pixel-art hills asset.
-class HillsLayer extends StatelessWidget {
-  const HillsLayer({super.key});
+// pixel-art wasteland-ground asset.
+class WastelandLayer extends StatelessWidget {
+  const WastelandLayer({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return CustomPaint(size: Size.infinite, painter: _HillsPainter());
+    return CustomPaint(size: Size.infinite, painter: _WastelandPainter());
   }
 }
 
-class _HillsPainter extends CustomPainter {
+class _WastelandPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = const Color(0xFF6FAE5B);
+    final paint = Paint()..color = const Color(0xFF6B5A3E);
     final top = size.height * 0.55;
 
     final path = Path()
@@ -234,91 +230,128 @@ class _HillsPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _HillsPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _WastelandPainter oldDelegate) => false;
 }
 
-/// Trees placed over the hills.
-// Placeholder: flat-color trunk + canopy blobs stand in for a future
-// pixel-art tree asset.
-class TreesLayer extends StatelessWidget {
-  const TreesLayer({super.key});
+/// Bare, twisted dead trees placed over the wasteland.
+// Placeholder: flat-color trunk + branch strokes stand in for a future
+// pixel-art dead-tree asset.
+class DeadTreesLayer extends StatelessWidget {
+  const DeadTreesLayer({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return CustomPaint(size: Size.infinite, painter: _TreesPainter());
+    return CustomPaint(size: Size.infinite, painter: _DeadTreesPainter());
   }
 }
 
-class _TreesPainter extends CustomPainter {
+class _DeadTreesPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final trunkPaint = Paint()..color = const Color(0xFF6B4423);
-    final canopyPaint = Paint()..color = const Color(0xFF3F7D34);
+    final trunkPaint = Paint()..color = const Color(0xFF352C22);
+    final branchPaint = Paint()
+      ..color = const Color(0xFF352C22)
+      ..strokeWidth = size.width * 0.006
+      ..strokeCap = StrokeCap.round;
 
     const xFractions = [0.1, 0.3, 0.5, 0.7, 0.88];
     const yFractions = [0.68, 0.62, 0.7, 0.6, 0.66];
+    const branchAngles = [
+      [-0.9, -0.3, 0.4],
+      [-0.7, 0.2, 0.8],
+      [-1.0, -0.2, 0.5, 1.0],
+      [-0.6, 0.1, 0.7],
+      [-0.8, -0.1, 0.6],
+    ];
 
     for (var i = 0; i < xFractions.length; i++) {
       final baseX = size.width * xFractions[i];
       final baseY = size.height * yFractions[i];
       final trunkWidth = size.width * 0.02;
       final trunkHeight = size.height * 0.08;
-      final canopyRadius = size.width * 0.035;
 
       canvas.drawRect(
         Rect.fromLTWH(baseX - trunkWidth / 2, baseY, trunkWidth, trunkHeight),
         trunkPaint,
       );
-      canvas.drawCircle(
-        Offset(baseX, baseY - canopyRadius * 0.6),
-        canopyRadius,
-        canopyPaint,
-      );
+
+      final branchLength = size.width * 0.045;
+      final topX = baseX;
+      final topY = baseY;
+      for (final angle in branchAngles[i]) {
+        final endX = topX + branchLength * angle;
+        final endY = topY - branchLength * (1 - angle.abs() * 0.4);
+        canvas.drawLine(Offset(topX, topY), Offset(endX, endY), branchPaint);
+      }
     }
   }
 
   @override
-  bool shouldRepaint(covariant _TreesPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _DeadTreesPainter oldDelegate) => false;
 }
 
-/// Grass/ground detail, frontmost layer.
-// Placeholder: flat-color strip with simple tufts stands in for a future
-// pixel-art grass asset.
-class GrassLayer extends StatelessWidget {
-  const GrassLayer({super.key});
+/// Cracked ground/graveyard detail, frontmost layer.
+// Placeholder: flat-color strip with cracks and tombstones stands in for a
+// future pixel-art graveyard-ground asset.
+class GraveyardGroundLayer extends StatelessWidget {
+  const GraveyardGroundLayer({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return CustomPaint(size: Size.infinite, painter: _GrassPainter());
+    return CustomPaint(size: Size.infinite, painter: _GraveyardGroundPainter());
   }
 }
 
-class _GrassPainter extends CustomPainter {
+class _GraveyardGroundPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = const Color(0xFF4C8C3B);
+    final groundPaint = Paint()..color = const Color(0xFF55483D);
+    final crackPaint = Paint()
+      ..color = const Color(0xFF2E2620)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = size.width * 0.004;
+    final tombstonePaint = Paint()..color = const Color(0xFF8B8B85);
+    final tombstoneBorderPaint = Paint()
+      ..color = const Color(0xFF5B5B55)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = size.width * 0.003;
+
     final stripTop = size.height * 0.88;
 
     canvas.drawRect(
       Rect.fromLTWH(0, stripTop, size.width, size.height - stripTop),
-      paint,
+      groundPaint,
     );
 
-    const tuftCount = 12;
-    final tuftWidth = size.width / tuftCount;
-    final tuftHeight = size.height * 0.02;
-
-    for (var i = 0; i < tuftCount; i++) {
-      final x = tuftWidth * i + tuftWidth / 2;
+    const crackXFractions = [0.12, 0.35, 0.55, 0.9];
+    for (final xf in crackXFractions) {
+      final x = size.width * xf;
+      final crackHeight = size.height * 0.05;
       final path = Path()
-        ..moveTo(x - tuftWidth * 0.2, stripTop)
-        ..lineTo(x + tuftWidth * 0.2, stripTop)
-        ..lineTo(x, stripTop - tuftHeight)
-        ..close();
-      canvas.drawPath(path, paint);
+        ..moveTo(x, stripTop + crackHeight * 0.1)
+        ..lineTo(x + size.width * 0.02, stripTop + crackHeight * 0.5)
+        ..lineTo(x - size.width * 0.01, stripTop + crackHeight * 0.8)
+        ..lineTo(x + size.width * 0.015, size.height - crackHeight * 0.1);
+      canvas.drawPath(path, crackPaint);
+    }
+
+    const tombstoneXFractions = [0.25, 0.75];
+    for (final xf in tombstoneXFractions) {
+      final width = size.width * 0.05;
+      final height = size.height * 0.06;
+      final left = size.width * xf - width / 2;
+      final top = stripTop - height * 0.6;
+
+      final rrect = RRect.fromRectAndCorners(
+        Rect.fromLTWH(left, top, width, height),
+        topLeft: Radius.circular(width * 0.3),
+        topRight: Radius.circular(width * 0.3),
+      );
+      canvas.drawRRect(rrect, tombstonePaint);
+      canvas.drawRRect(rrect, tombstoneBorderPaint);
     }
   }
 
   @override
-  bool shouldRepaint(covariant _GrassPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _GraveyardGroundPainter oldDelegate) => false;
 }

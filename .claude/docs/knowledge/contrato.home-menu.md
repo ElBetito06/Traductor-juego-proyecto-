@@ -4,14 +4,17 @@
 > that will together define the game — this one covers **only the home screen menu buttons**.
 > It assumes [`contrato.home-background.md`](contrato.home-background.md) and
 > [`contrato.home-title.md`](contrato.home-title.md) are already implemented and approved. This
-> contract does **not** touch the background, the title, or the HUD. Version 0.1 — 2026-07-13.
+> contract does **not** touch the background, the title, or the HUD. Version 0.2 — 2026-07-20
+> (superseded the stone-plate style with a weathered wood/rusted-metal barricade style;
+> buttons/wiring unchanged).
 
 ---
 
 ## 1. Vision (one line)
-**Juego Traductor** (provisional name) is a 2D Flutter/Dart game where you translate words to
-progress. This contract **only covers the home screen menu buttons** — the background, title,
-and HUD are covered by other contracts and must not be touched here.
+**Juego Traductor** (provisional name) is a 2D Flutter/Dart game with a **zombie apocalypse
+theme** where you translate words to progress. This contract **only covers the home screen menu
+buttons** — the background, title, and HUD are covered by other contracts and must not be
+touched here.
 
 ## 2. Stack
 - Flutter 3.x + Dart. Material 3 (theme in `lib/core/theme/app_theme.dart`).
@@ -36,10 +39,11 @@ Content to implement:
    - `SETTINGS` performs real minimal navigation to `SettingsScreen`.
    - `PLAY` may be a placeholder (no-op, or a `// TODO` comment) since no gameplay screen exists
      yet — do not invent or stub a gameplay screen as part of this contract.
-3. **Visual style**: rectangular "stone plate" buttons with pixel-art text, visually consistent
-   with the title's carved-stone style (`HomeTitle`). If a pixel-art font/asset is not available
-   yet, use a placeholder `TextStyle`/`BoxDecoration`, documented with a code comment noting it
-   must be replaced later.
+3. **Visual style**: rectangular "barricade plank"/"rusted metal sign" buttons (nail or bolt
+   details, weathered edges) with pixel-art text, visually consistent with the title's
+   blood/rust decayed style (`HomeTitle`). If a pixel-art font/asset is not available yet, use a
+   placeholder `TextStyle`/`BoxDecoration`, documented with a code comment noting it must be
+   replaced later.
 4. **Own reusable widget**: must live in `lib/features/home/widgets/home_menu.dart`, built from
    a list/model of button entries (label + callback) rendered via a single reusable button
    builder — not one hardcoded widget per button.
@@ -47,10 +51,11 @@ Content to implement:
    visible text.
 
 ### Visual reference (description, not an exact layout to clone)
-A column of rectangular stone-textured buttons, centered horizontally, placed in the lower half
-of the screen — similar in visual style to the "Foot Joust" menu. This describes the **visual
-style and layout only** (stone plate buttons, vertical column, lower half); do not copy button
-names or count from that reference.
+A column of rectangular weathered wood/rusted metal buttons (barricade-plank or warning-sign
+look, nail/bolt details, optional blood-splatter accent), centered horizontally, placed in the
+lower half of the screen. This describes the **visual style and layout only** (barricade/sign
+buttons, vertical column, lower half); do not copy button names or count from any reference
+game.
 
 ## 4. Home screen rules
 - `HomeMenu` renders on top of the background and below/after the title, without modifying the
@@ -70,5 +75,7 @@ names or count from that reference.
 ## 6. Open questions (for later)
 - Whether a third menu button (e.g. "How to play") will be added once its screen exists.
 - Which pixel-art font/asset set will be shared between the title and the buttons.
+- Whether PLAY should use a more "urgent"/warning-sign accent to stand out among the barricade
+  buttons, replacing the old gold-tint emphasis.
 - Whether `SandboxScreen` will be renamed/replaced by a dedicated `HomeScreen` once the menu is
   wired in, and where that composition (`Stack` of background + title + menu) should live.

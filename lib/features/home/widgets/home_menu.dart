@@ -1,5 +1,6 @@
 // Home screen menu buttons, per `contrato.home-menu.md`. Renders the two
-// stone-plate menu buttons (PLAY, SETTINGS) on top of the already-implemented
+// weathered wood/rusted-metal barricade-plank (SETTINGS) and rusted
+// warning-sign (PLAY) menu buttons on top of the already-implemented
 // `HomeBackground`/`HomeTitle`, without touching either.
 //
 // PLAY's `onTap` is an intentional placeholder pending a gameplay screen
@@ -58,7 +59,7 @@ class HomeMenu extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           for (final entry in entries) ...[
-            _StoneMenuButton(entry: entry),
+            _BarricadeMenuButton(entry: entry),
             if (entry != entries.last) const SizedBox(height: 16),
           ],
         ],
@@ -67,52 +68,109 @@ class HomeMenu extends StatelessWidget {
   }
 }
 
-/// The one reusable "stone plate" button builder that every [HomeMenuEntry]
-/// is rendered through — not a hardcoded widget per button.
-class _StoneMenuButton extends StatelessWidget {
-  const _StoneMenuButton({required this.entry});
+/// The one reusable barricade/warning-sign plate builder that every
+/// [HomeMenuEntry] is rendered through — not a hardcoded widget per button.
+class _BarricadeMenuButton extends StatelessWidget {
+  const _BarricadeMenuButton({required this.entry});
 
   final HomeMenuEntry entry;
 
-  // Placeholder TextStyle (Flutter built-in) standing in for a future custom
+  // Placeholder TextStyles (Flutter built-in) standing in for a future custom
   // pixel-art font — must be replaced once a pixel-art font asset is
-  // imported (contrato.home-title.md §3.2), reusing HomeTitle's same
-  // shadow/highlight pair for visual consistency.
-  static const TextStyle _labelStyle = TextStyle(
+  // imported (contrato.home-menu.md §3.3). Reuses the same "jagged,
+  // zero-blur, irregularly-offset shadow" technique as
+  // `HomeTitle._titleStyle` (fewer offsets since this is body-sized text).
+  static const TextStyle _woodLabelStyle = TextStyle(
     fontSize: 20,
     fontWeight: FontWeight.w900,
     letterSpacing: 2,
-    color: Color(0xFFD8D2C4), // stone/metal placeholder color
+    color: Color(0xFFE7DCC0), // bone/parchment fill
     shadows: [
-      Shadow(offset: Offset(2, 2), color: Color(0xFF3B3626)), // engraved depth
-      Shadow(
-        offset: Offset(-1, -1),
-        color: Color(0xFFFFF6E0),
-      ), // carved highlight
+      Shadow(offset: Offset(1, -1), color: Color(0xFF241C12)),
+      Shadow(offset: Offset(-1, 1), color: Color(0xFF241C12)),
+      Shadow(offset: Offset(1, 1), color: Color(0xFF241C12)),
+    ],
+  );
+  static const TextStyle _signLabelStyle = TextStyle(
+    fontSize: 20,
+    fontWeight: FontWeight.w900,
+    letterSpacing: 2,
+    color: Color(0xFFF5E6A8), // warning-cream/yellow fill
+    shadows: [
+      Shadow(offset: Offset(1, -1), color: Color(0xFF1A0D06)),
+      Shadow(offset: Offset(-1, 1), color: Color(0xFF1A0D06)),
+      Shadow(offset: Offset(1, 1), color: Color(0xFF1A0D06)),
     ],
   );
 
   // Placeholder plate colors — flat fill + border stand in for a future
-  // pixel-art stone/gold plate asset. The primary (PLAY) plate uses a
-  // warmer/gold tint so it reads as visually emphasized.
-  static const Color _plateFill = Color(0xFF6B5D4F);
-  static const Color _plateBorder = Color(0xFF3B3626);
-  static const Color _primaryPlateFill = Color(0xFF8A6A2F);
-  static const Color _primaryPlateBorder = Color(0xFF5C4419);
+  // pixel-art barricade-plank/warning-sign asset. The primary (PLAY) plate
+  // uses a rusted orange-red warning-sign scheme (contrato.home-menu.md §6:
+  // urgent accent replacing the old gold tint) while the non-primary
+  // (SETTINGS) plate uses a plain weathered-wood scheme.
+  static const Color _woodFill = Color(0xFF5A4530);
+  static const Color _woodBorder = Color(0xFF241C12);
+  static const Color _signFill = Color(0xFF8B3A1E);
+  static const Color _signBorder = Color(0xFF3A1408);
+
+  // Jagged, zero-blur, irregularly-offset `BoxShadow`s applied to the plate
+  // container's edge — the same worn/decayed-edge technique `HomeTitle` uses
+  // on text (via `Shadow`), reused here on a `BoxDecoration` (via
+  // `BoxShadow`) for visual consistency between title and buttons.
+  static const List<BoxShadow> _weatheredEdgeShadow = [
+    BoxShadow(offset: Offset(2, -1), color: Color(0x66241C12)),
+    BoxShadow(offset: Offset(-1, 2), color: Color(0x663A1408)),
+    BoxShadow(offset: Offset(1, 2), color: Color(0x66241C12)),
+  ];
 
   @override
   Widget build(BuildContext context) {
-    final plate = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 12),
-      decoration: BoxDecoration(
-        color: entry.isPrimary ? _primaryPlateFill : _plateFill,
-        border: Border.all(
-          color: entry.isPrimary ? _primaryPlateBorder : _plateBorder,
-          width: 3,
+    final fill = entry.isPrimary ? _signFill : _woodFill;
+    final border = entry.isPrimary ? _signBorder : _woodBorder;
+    final labelStyle = entry.isPrimary ? _signLabelStyle : _woodLabelStyle;
+
+    // Bolt-head color pair: rust-orange rivets for the warning sign (PLAY),
+    // plain gray/steel nails for the wood plank (SETTINGS).
+    final boltFill = entry.isPrimary
+        ? const Color(0xFF6B2A12)
+        : const Color(0xFF3A3A38);
+    final boltHighlight = entry.isPrimary
+        ? const Color(0xFFB8592A)
+        : const Color(0xFF8A8A82);
+
+    final plate = Stack(
+      children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 12),
+          decoration: BoxDecoration(
+            color: fill,
+            border: Border.all(color: border, width: 3),
+            borderRadius: BorderRadius.circular(2),
+            boxShadow: _weatheredEdgeShadow,
+          ),
+          child: Text(entry.label, style: labelStyle),
         ),
-        borderRadius: BorderRadius.circular(4),
-      ),
-      child: Text(entry.label, style: _labelStyle),
+        Positioned(
+          top: 6,
+          left: 6,
+          child: _BoltHead(fill: boltFill, highlight: boltHighlight),
+        ),
+        Positioned(
+          top: 6,
+          right: 6,
+          child: _BoltHead(fill: boltFill, highlight: boltHighlight),
+        ),
+        Positioned(
+          bottom: 6,
+          left: 6,
+          child: _BoltHead(fill: boltFill, highlight: boltHighlight),
+        ),
+        Positioned(
+          bottom: 6,
+          right: 6,
+          child: _BoltHead(fill: boltFill, highlight: boltHighlight),
+        ),
+      ],
     );
 
     return Semantics(
@@ -124,6 +182,29 @@ class _StoneMenuButton extends StatelessWidget {
           color: Colors.transparent,
           child: InkWell(onTap: entry.onTap, child: plate),
         ),
+      ),
+    );
+  }
+}
+
+/// A small nail/rivet head accent rendered near each corner of a
+/// [_BarricadeMenuButton] plate. Placeholder flat-shape stand-in for a future
+/// pixel-art nail/bolt sprite (same pattern the contract already tolerates
+/// for other placeholders).
+class _BoltHead extends StatelessWidget {
+  const _BoltHead({required this.fill, required this.highlight});
+
+  final Color fill;
+  final Color highlight;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 8,
+      height: 8,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: RadialGradient(colors: [highlight, fill]),
       ),
     );
   }

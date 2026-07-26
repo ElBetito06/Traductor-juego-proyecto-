@@ -14,11 +14,11 @@ void main() {
     expect(find.text('Sandbox'), findsOneWidget);
     expect(find.byType(SkyLayer), findsOneWidget);
     expect(find.byType(CelestialBody), findsOneWidget);
-    expect(find.byType(CloudsLayer), findsOneWidget);
-    expect(find.byType(MountainsLayer), findsOneWidget);
-    expect(find.byType(HillsLayer), findsOneWidget);
-    expect(find.byType(TreesLayer), findsOneWidget);
-    expect(find.byType(GrassLayer), findsOneWidget);
+    expect(find.byType(FogLayer), findsOneWidget);
+    expect(find.byType(RuinsSkylineLayer), findsOneWidget);
+    expect(find.byType(WastelandLayer), findsOneWidget);
+    expect(find.byType(DeadTreesLayer), findsOneWidget);
+    expect(find.byType(GraveyardGroundLayer), findsOneWidget);
     expect(find.byType(HomeTitle), findsOneWidget);
     expect(find.text('JUEGO TRADUCTOR'), findsOneWidget);
     expect(find.byType(HomeMenu), findsOneWidget);

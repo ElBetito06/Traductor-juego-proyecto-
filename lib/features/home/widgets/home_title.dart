@@ -17,19 +17,32 @@ class HomeTitle extends StatelessWidget {
   static const String _placeholderText = 'JUEGO TRADUCTOR';
 
   // Placeholder TextStyle (Flutter built-in) standing in for a future custom
-  // pixel-art font — must be replaced once a pixel-art font asset is
-  // imported (contrato.home-title.md §3.2).
+  // pixel-art/decayed font — must be replaced once a real pixel-art font
+  // asset is imported (contrato.home-title.md v0.2 §3.2). For now, the
+  // blood/rust decayed look (dark red fill, jagged black outline, irregular
+  // worn edges) is faked with a dark-red fill plus an irregularly-offset,
+  // zero-blur `shadows` set: several near-black offsets (jagged outline)
+  // followed by a couple of downward, translucent dark-red offsets (a short
+  // dripping-blood trail below the baseline).
   static const TextStyle _titleStyle = TextStyle(
     fontSize: 40,
     fontWeight: FontWeight.w900,
     letterSpacing: 4,
-    color: Color(0xFFD8D2C4), // stone/metal placeholder color
+    color: Color(0xFF8A1414), // dark blood-red fill
     shadows: [
-      Shadow(offset: Offset(3, 3), color: Color(0xFF3B3626)), // engraved depth
-      Shadow(
-        offset: Offset(-2, -2),
-        color: Color(0xFFFFF6E0),
-      ), // carved highlight
+      // Jagged black outline: unevenly-spaced, zero-blur offsets (not a
+      // clean symmetric ring) so it reads as worn/irregular.
+      Shadow(offset: Offset(2, -1), color: Color(0xFF120C0A)),
+      Shadow(offset: Offset(-1, 2), color: Color(0xFF120C0A)),
+      Shadow(offset: Offset(3, 1), color: Color(0xFF120C0A)),
+      Shadow(offset: Offset(-2, -2), color: Color(0xFF120C0A)),
+      Shadow(offset: Offset(1, 3), color: Color(0xFF120C0A)),
+      Shadow(offset: Offset(-3, 1), color: Color(0xFF120C0A)),
+      Shadow(offset: Offset(2, 2), color: Color(0xFF120C0A)),
+      // Dripping-blood trail: further downward, translucent dark-red
+      // offsets, painted furthest back.
+      Shadow(offset: Offset(1, 6), color: Color(0x994A0A0A)),
+      Shadow(offset: Offset(-2, 9), color: Color(0x664A0A0A)),
     ],
   );
 
